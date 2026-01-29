@@ -50,7 +50,7 @@ class PostController extends Controller
     public function destroy(Request $req)
     {
         $data = $req->getPayload()->all();
-        Category::destroy([$data['id']]);
-        return redirect()->route('admin.categories');
+        Post::destroy([$data['id']]);
+        return redirect()->route('admin.posts');
     }
 }

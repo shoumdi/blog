@@ -10,6 +10,14 @@ class PostController extends Controller
 {
     public function __construct() {}
 
+    public function userIndex(Request $req)
+    {
+        $categories = Category::all();
+        $selectedCat = $req->query('category', null);
+        if($selectedCat) $posts = Post::with('category')->where("category_id","=",$selectedCat )->get();
+        else $posts = Post::with('category')->get();
+        return view('user.index', compact('posts', 'categories'));
+    }
     public function index()
     {
         $posts = Post::with('category')->get();

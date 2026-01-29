@@ -30,7 +30,6 @@
                     <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">BlogAdmin</h2>
                 </div>
                 <nav class="flex items-center gap-6">
-                    <a class="text-slate-600 dark:text-[#9db9a8] hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="{{ url('/admin/dashboard') }}">Dashboard</a>
                     <a class="text-slate-600 dark:text-[#9db9a8] hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="{{ url('/admin/posts') }}">Posts</a>
                     <a class="text-primary dark:text-white text-sm font-bold border-b-2 border-primary py-1" href="">Categories</a>
                 </nav>

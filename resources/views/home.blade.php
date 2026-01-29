@@ -93,10 +93,10 @@
                 <p class="text-gray-400 text-lg font-normal leading-relaxed mb-10">
                     Explore the latest insights in tech, design, and engineering. Join the community of lifelong learners and stay ahead.
                 </p>
-                <button class="group/btn relative flex min-w-[200px] items-center justify-center gap-2 overflow-hidden rounded-lg h-14 px-8 bg-primary text-black text-lg font-bold transition-all hover:shadow-[0_0_30px_rgba(19,236,109,0.4)] active:scale-95">
+                <a href="{{ url('user/posts') }}" class="group/btn relative flex min-w-[200px] items-center justify-center gap-2 overflow-hidden rounded-lg h-14 px-8 bg-primary text-black text-lg font-bold transition-all hover:shadow-[0_0_30px_rgba(19,236,109,0.4)] active:scale-95">
                     <span>Start Reading</span>
                     <span class="material-symbols-outlined text-xl transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
-                </button>
+                </a>
             </div>
             <!-- Visualization placeholder -->
             <div class="absolute bottom-12 w-full max-w-xs opacity-20 grayscale group-hover:grayscale-0 group-hover:opacity-40 transition-all">
@@ -117,7 +117,7 @@
                 <p class="text-gray-400 text-lg font-normal leading-relaxed mb-10">
                     Scale your voice. Manage posts, track real-time analytics, and curate the perfect reading experience for your audience.
                 </p>
-                <a href="{{ url('admin/categories') }}" class="group/btn relative flex min-w-[200px] items-center justify-center gap-2 overflow-hidden rounded-lg h-14 px-8 bg-accent-blue text-white text-lg font-bold transition-all hover:shadow-[0_0_30px_rgba(79,70,229,0.4)] active:scale-95">
+                <a href="{{ url('admin/posts') }}" class="group/btn relative flex min-w-[200px] items-center justify-center gap-2 overflow-hidden rounded-lg h-14 px-8 bg-accent-blue text-white text-lg font-bold transition-all hover:shadow-[0_0_30px_rgba(79,70,229,0.4)] active:scale-95">
                     <span>Manage Blog</span>
                     <span class="material-symbols-outlined text-xl transition-transform group-hover/btn:translate-x-1">dashboard</span>
                 </a>
@@ -128,17 +128,7 @@
             </div>
         </section>
     </main>
-    <!-- Footer -->
-    <footer class="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-center gap-12 py-8 px-10 pointer-events-none">
-        <div class="flex items-center gap-8 pointer-events-auto">
-            <a class="text-gray-500 hover:text-gray-300 text-xs font-medium tracking-widest uppercase transition-colors" href="#">API Documentation</a>
-            <div class="w-1 h-1 bg-gray-700 rounded-full"></div>
-            <a class="text-gray-500 hover:text-gray-300 text-xs font-medium tracking-widest uppercase transition-colors" href="#">Platform Status</a>
-            <div class="w-1 h-1 bg-gray-700 rounded-full"></div>
-            <a class="text-gray-500 hover:text-gray-300 text-xs font-medium tracking-widest uppercase transition-colors" href="#">Terms of Service</a>
-        </div>
-        <p class="absolute right-10 text-gray-600 text-xs font-medium uppercase tracking-widest">© 2024 BlogPlatform Inc.</p>
-    </footer>
+
 </body>
 
 </html>

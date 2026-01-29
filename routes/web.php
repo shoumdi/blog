@@ -26,4 +26,5 @@ Route::post('/admin/posts/', [PostController::class, 'store'])->name('admin.post
 Route::put('/admin/posts/', [PostController::class, 'update'])->name('admin.posts');;
 Route::delete('/admin/posts/', [PostController::class, 'destroy'])->name('admin.posts');
 
+Route::get('/user/posts',[PostController::class,'userIndex']);
 // Route::get('/user/categories/{category}',[CategoryController::class,'show']);

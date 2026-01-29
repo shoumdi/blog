@@ -22,6 +22,15 @@ class PostController extends Controller
         return view('admin.posts.create', compact('categories'));
     }
 
+    public function edit(Request $req)
+    {
+        $id = $req->getPayload()->get('id');
+        $post = Post::find((int) $id);
+        // dd($post);
+        $categories = Category::all();
+        return view('admin.posts.edit', compact('post', 'categories'));
+    }
+
     public function store(Request $req)
     {
         $data = $req->getPayload()->all();
@@ -38,11 +47,11 @@ class PostController extends Controller
     public function update(Request $req)
     {
         $data = $req->getPayload()->all();
-        Post::find((int)$data['id'])->update([
+        Post::find($data['id'])->update([
             "title" => $data['title'],
             "slug" => $data['slug'],
-            "category_id" => (int) $data['category_id'],
-            "body" => $data['body'],
+            "category_id" => (int)$data['category_id'],
+            "body" => $data['body']
         ]);
         return redirect()->route('admin.posts');
     }

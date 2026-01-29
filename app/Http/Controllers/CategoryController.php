@@ -9,19 +9,22 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::findAll();
-        return view('');
+        $categories = Category::all();
+        return view('admin.categories.show', compact('categories'));
     }
 
-    public function show()
+
+    public function create()
     {
-        $posts = Category::find(1)->posts;
+        return view('admin.categories.create');
     }
+
     public function store(Request $req)
     {
-        $data = $req->validate([
-            "name"=>"required|string|max:50",
-            "description"=>"string|max:255"
+        $data = $req->validate(
+            [
+                "name" => "required|string|max:50",
+                "description" => "string|max:255"
             ]
         );
 
@@ -29,24 +32,29 @@ class CategoryController extends Controller
         $category->name = $data['name'];
         $category->id = null;
         $category->description = $data['description'];
-        $result =$category->save();
-        if ($result) {
-            $categories = Category::all();
-            return view('categories_managment', $categories);
-        }
+        $category->save();
+        return redirect()->route('admin.categories');
+    }
+    public function edit(Request $req)
+    {
+        $data = $req->getPayload()->all();
+        $category = Category::find($data['id']);
+        return view('admin.categories.edit',compact('category'));
     }
     public function update(Request $req)
     {
         $data = $req->getPayload()->all();
-        $category = Category::find($data['id'])->update([
+        Category::find($data['id'])->update([
             "name" => $data['name'],
             "description" => $data['description']
         ]);
-        return view('categories_managment', $category);
+        return redirect()->route('admin.categories');
     }
 
     public function destroy(Request $req)
     {
         $data = $req->getPayload()->all();
+        Category::destroy([$data['id']]);
+        return redirect()->route('admin.categories');
     }
 }

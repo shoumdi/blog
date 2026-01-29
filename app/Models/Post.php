@@ -8,11 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Post extends Model
 {
-    private int $id;
-    private string $title;
-    private string $body;
-    private string $slug;
-
     protected $fillable = [
         'id',
         'title',
@@ -20,7 +15,7 @@ class Post extends Model
         'slug'    
     ];
 
-    public function posts(): BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
